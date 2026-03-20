@@ -10,7 +10,6 @@
 - 备份导出（JSON）
 - 实时倒计时与进度条
 - 一键复制验证码
-- Liquid Glass 风格 UI 与过渡动画
 
 ## 数据持久化
 
@@ -35,6 +34,21 @@ npm run dist
 - 安装包：`Auth-ER-Setup-<version>.exe`
 - 支持开始菜单和桌面快捷方式
 - NSIS 安装流程（可选安装目录）
+- 已启用最高压缩，并仅保留 `en-US/zh-CN` Electron 语言包以减小体积
+
+## GitHub 自动发布 Release
+
+已添加工作流：`.github/workflows/release.yml`
+
+- 触发条件：推送标签 `v*`（例如 `v1.0.1`）
+- 行为：自动构建 Windows 安装包并创建 GitHub Release，上传 `dist/` 产物
+
+示例：
+
+```bash
+git tag v1.0.1
+git push origin v1.0.1
+```
 
 ## 注册表与安装项
 

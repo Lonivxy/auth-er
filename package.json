@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "Lightweight desktop TOTP authenticator with QR/link/file import and backup export.",
   "main": "main.js",
-  "author": "auth-er",
+  "author": {
+    "name": "Lonivxy"
+  },
   "license": "MIT",
   "scripts": {
     "dev": "electron .",
@@ -20,14 +22,24 @@
   "build": {
     "appId": "com.auther.desktop",
     "productName": "Auth-ER",
+    "copyright": "Copyright © 2026 Lonivxy",
+    "compression": "maximum",
+    "electronLanguages": [
+      "en-US",
+      "zh-CN"
+    ],
     "files": [
       "index.html",
       "styles.css",
       "app.js",
       "main.js",
       "preload.js",
-      "README.md",
-      "node_modules/jsqr/dist/**"
+      "build/icon.*",
+      "node_modules/jsqr/dist/**",
+      "!**/*.map",
+      "!**/*.md",
+      "!**/test/**",
+      "!**/tests/**"
     ],
     "asar": true,
     "artifactName": "${productName}-Setup-${version}.${ext}",
@@ -49,6 +61,7 @@
     ],
     "win": {
       "signAndEditExecutable": false,
+      "icon": "build/icon.ico",
       "target": [
         {
           "target": "nsis",

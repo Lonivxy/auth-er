@@ -1,0 +1,70 @@
+{
+  "name": "auth-er-desktop",
+  "version": "1.0.0",
+  "description": "Lightweight desktop TOTP authenticator with QR/link/file import and backup export.",
+  "main": "main.js",
+  "author": "auth-er",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist:dir": "electron-builder --dir"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.auther.desktop",
+    "productName": "Auth-ER",
+    "files": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "main.js",
+      "preload.js",
+      "README.md",
+      "node_modules/jsqr/dist/**"
+    ],
+    "asar": true,
+    "artifactName": "${productName}-Setup-${version}.${ext}",
+    "protocols": [
+      {
+        "name": "OTP Auth Link",
+        "schemes": [
+          "otpauth"
+        ]
+      }
+    ],
+    "fileAssociations": [
+      {
+        "ext": "autherbackup",
+        "name": "Auth-ER Backup",
+        "description": "Auth-ER backup file",
+        "role": "Editor"
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "include": "build/installer.nsh"
+    }
+  }
+}

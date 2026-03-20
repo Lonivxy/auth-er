@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth-ER | 轻量 TOTP 验证器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-layer">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="grid-noise"></div>
+  </div>
+
+  <main class="app-shell">
+    <header class="glass card header">
+      <div class="brand">
+        <div class="logo-dot"></div>
+        <div>
+          <h1>Auth-ER</h1>
+          <p>轻量级 TOTP 验证器</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="scanCameraBtn" class="btn btn-primary">扫码添加</button>
+        <button id="exportBtn" class="btn btn-ghost">备份导出</button>
+      </div>
+    </header>
+
+    <section class="glass card controls">
+      <h2>添加方式</h2>
+      <div class="control-group">
+        <label for="otpauthInput">1. 通过链接导入</label>
+        <div class="inline">
+          <input id="otpauthInput" type="text" placeholder="粘贴 otpauth://totp/... 链接">
+          <button id="addLinkBtn" class="btn btn-primary">添加</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>2. 通过二维码图片导入</label>
+        <div class="inline">
+          <button id="scanImageBtn" class="btn btn-secondary">选择二维码图片</button>
+          <input id="qrImageInput" type="file" accept="image/*" hidden>
+          <small>支持 PNG/JPG/WebP</small>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="importFileInput">3. 外部文件导入</label>
+        <div class="inline">
+          <input id="importFileInput" type="file" accept=".json,.txt">
+          <small>支持 `.json` 备份文件 或 `.txt` 的 otpauth 链接列表</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass card accounts">
+      <div class="accounts-head">
+        <h2>验证列表</h2>
+        <div id="globalCountdown" class="countdown-pill">--s</div>
+      </div>
+      <div id="accountList" class="account-list"></div>
+      <div id="emptyState" class="empty-state">
+        <p>还没有账号，先从链接或二维码导入一个吧。</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="scannerModal" class="modal hidden" aria-hidden="true">
+    <div class="glass card modal-card">
+      <div class="modal-head">
+        <h3>摄像头扫码</h3>
+        <button id="closeScannerBtn" class="icon-btn" aria-label="关闭">✕</button>
+      </div>
+      <video id="cameraPreview" autoplay muted playsinline></video>
+      <p id="scanStatus">将二维码对准镜头，检测到后会自动添加。</p>
+      <div class="inline modal-actions">
+        <button id="startScannerBtn" class="btn btn-primary">启动摄像头</button>
+        <button id="stopScannerBtn" class="btn btn-ghost">停止</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./node_modules/jsqr/dist/jsQR.js"></script>
+  <script>
+    if (typeof jsQR === "undefined") {
+      const fallbackScript = document.createElement("script");
+      fallbackScript.src = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js";
+      document.head.appendChild(fallbackScript);
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
